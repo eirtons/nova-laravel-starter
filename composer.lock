@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1c084501c5abebe138590d05f17858f3",
+    "content-hash": "22c92212cf577574e8ef6fcf06d04967",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -2183,16 +2183,16 @@
         },
         {
             "name": "inova/nova-admin",
-            "version": "v2.10.1",
+            "version": "v2.11.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/eirtons/nova-admin.git",
-                "reference": "172026ad394e7741a7700ddcfcf6f44a7b2eff9b"
+                "reference": "eb146b5a205039ecc459f4011a9a71c9ebdbf45a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eirtons/nova-admin/zipball/172026ad394e7741a7700ddcfcf6f44a7b2eff9b",
-                "reference": "172026ad394e7741a7700ddcfcf6f44a7b2eff9b",
+                "url": "https://api.github.com/repos/eirtons/nova-admin/zipball/eb146b5a205039ecc459f4011a9a71c9ebdbf45a",
+                "reference": "eb146b5a205039ecc459f4011a9a71c9ebdbf45a",
                 "shasum": ""
             },
             "require": {
@@ -2231,9 +2231,9 @@
             "description": "多站点复用的通用后台底座：广告、站点设置、ads.txt、robots.txt、后台中文、登录与默认管理员（Laravel 12 + Filament 5）。",
             "support": {
                 "issues": "https://github.com/eirtons/nova-admin/issues",
-                "source": "https://github.com/eirtons/nova-admin/tree/v2.10.1"
+                "source": "https://github.com/eirtons/nova-admin/tree/v2.11.0"
             },
-            "time": "2026-11-25T09:10:11+00:00"
+            "time": "2026-12-08T09:39:46+00:00"
         },
         {
             "name": "kirschbaum-development/eloquent-power-joins",
