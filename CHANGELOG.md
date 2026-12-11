@@ -3,6 +3,11 @@
 本文件记录 Starter 每个版本的变更。`composer create-project` 取 Packagist 上最新 tag，
 Starter 有改动就要打 tag，否则新项目拿不到。版本主号与 `inova/nova-admin` 对齐。
 
+## [2.7.0] - 2026-12-11
+
+- `compose.yaml` 中本地 Sail Web 端口的 `APP_BIND` 兜底值由 `127.0.0.1` 改为 `0.0.0.0`，即使 `.env` 漏配 `APP_BIND` 也默认允许内网访问；仅需本机访问时可在 `.env` 显式设 `APP_BIND=127.0.0.1`
+- `inova/nova-admin` 升至 2.12.0（约束 `^2.12.0`）：支持 `static_pages.frontend.except`（允许个别静态页如带表单的 `contact` 自建 `web` 路由而不覆盖其余缓存法务页）
+
 ## [2.6.1] - 2026-12-01
 
 - 本地 Sail 的 Web 端口监听地址改读 `APP_BIND`（`compose.yaml` 兜底 `127.0.0.1`），`init.sh` 生成的 `.env` 默认 `APP_BIND=0.0.0.0`，
