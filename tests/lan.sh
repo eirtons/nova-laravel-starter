@@ -11,7 +11,9 @@ export HOME="$tmp" PATH="$tmp:$PATH" LAN_IP=192.0.2.10
 mkdir -p vendor/bin
 printf '#!/bin/sh\nexit 0\n' > vendor/bin/sail
 printf '#!/bin/sh\ntest ! -f running || echo "LISTEN 0 1 0.0.0.0:8010 *:*"\n' > ss
-chmod +x vendor/bin/sail ss
+printf '#!/bin/sh\necho "1: eth0 inet 192.0.2.10/24"\n' > ip
+printf '#!/bin/sh\necho "inet 192.0.2.10"\n' > ifconfig
+chmod +x vendor/bin/sail ss ip ifconfig
 
 docker() {
     case "$1" in
@@ -20,7 +22,7 @@ docker() {
         inspect)
             echo "80/tcp ${BIND:-0.0.0.0} 8010"
             echo "3306/tcp ${DB_BIND:-127.0.0.1} 33071"
-            echo '5183/tcp 127.0.0.1 5183'
+            echo "5183/tcp ${VITE_BIND:-127.0.0.1} 5183"
             if [[ -n $SECOND ]]; then echo "80/tcp $SECOND 8010"; fi ;;
         *) return 1 ;;
     esac
@@ -56,7 +58,11 @@ grep -q '未监听' result
 BIND=127.0.0.1 bash init.sh --skip-lan > result
 grep -q '跳过局域网检查' result
 BIND=127.0.0.1 SECOND="$LAN_IP" bash check-lan.sh
+LAN_IP=192.0.2.11 must_fail bash check-lan.sh
+grep -q '不是本机' result
+LAN_IP=127.0.0.1 must_fail bash check-lan.sh
 DB_BIND=0.0.0.0 must_fail bash check-lan.sh
+VITE_BIND=0.0.0.0 must_fail bash check-lan.sh --skip-lan
 ASSET_ORIGIN=http://127.0.0.1:8010 must_fail bash check-lan.sh
 JS_TYPE=text/html must_fail bash check-lan.sh
 echo "局域网初始化回归通过"
