@@ -3,6 +3,12 @@
 本文件记录 Starter 每个版本的变更。`composer create-project` 取 Packagist 上最新 tag，
 Starter 有改动就要打 tag，否则新项目拿不到。版本主号与 `inova/nova-admin` 对齐。
 
+## [2.8.0] - 2026-12-15
+
+- 新站 Web 监听地址只由 `compose.yaml` 默认提供（全部 IPv4 网卡），不再将 `APP_BIND` 自动写入 `.env`。保留已有 Docker 配置，按 Compose 项目标签及发布端口识别自身容器，避免重跑 `init.sh` 误换端口。
+- `init.sh` 完成前调用独立的 `check-lan.sh`：核对本机网卡、运行中的 Web / MySQL / Vite 映射，从宿主机实测回环和内网地址的首页及构建后的 CSS、JS。失败时非零退出；明确只需本机时可用 `--skip-lan` 跳过内网检查，该参数不改变监听范围。新增 `bash tests/lan.sh` 回归测试。
+- 更新依赖锁文件：Laravel 12.77.0、Filament 5.12.6、Vite 7.3.8 等；发版前 Composer 和 npm 审计无告警。
+
 ## [2.7.0] - 2026-12-11
 
 - `compose.yaml` 中本地 Sail Web 端口的 `APP_BIND` 兜底值由 `127.0.0.1` 改为 `0.0.0.0`，即使 `.env` 漏配 `APP_BIND` 也默认允许内网访问；仅需本机访问时可在 `.env` 显式设 `APP_BIND=127.0.0.1`
