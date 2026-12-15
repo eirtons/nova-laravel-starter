@@ -112,6 +112,7 @@
 - **本地 Docker 端口全局统一分配，不得重复**：`~/project` 与 `~/project_archive` 下所有项目共用一条序列，
   `APP_PORT=8010+n`、`VITE_PORT=5183+n`、`FORWARD_DB_PORT=33071+n`，从 8010 起连续顺延。`init.sh` 自动取下一个空位；
   手工改端口时三者同步改，并同步 `APP_URL`、`compose.yaml` 兜底默认值与 README / DOCKER.md 里写死的端口。
+- **本地 Web 必须支持局域网**：监听默认值只定义在 `compose.yaml`，不要在模板或初始化脚本重复写入 `APP_BIND`。仅 MySQL、Vite 默认限回环。交付前执行 `./check-lan.sh`，检查运行中容器及本机、局域网两套首页与构建资源。除非用户明确只需本机，不得跳过检查；不要把本机自测称为跨设备验证。
 - **`config/nova-admin.php` 只写与包默认不同的部分**（合并规则见文件头），包新增配置升级后自动继承。
 - **业务代码不直接用 `env()`**，一律走 `config()`。
 - 本地后台账号固定 `nova` / `nova`，这是开发环境约定，不用另建管理员。

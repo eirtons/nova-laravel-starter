@@ -2,14 +2,26 @@
 
 set -e
 
-PROJECT_NAME="${1:-$(basename "$(pwd)")}"
+PROJECT_NAME=""
+RESET=false
+LAN_OPTIONS=()
+for arg in "$@"; do
+    case "$arg" in
+        --reset) RESET=true ;;
+        --skip-lan) LAN_OPTIONS+=(--skip-lan) ;;
+        -*) echo "未知选项: $arg" >&2; exit 1 ;;
+        *) [[ -z $PROJECT_NAME ]] || { echo "只能指定一个项目名" >&2; exit 1; }
+           PROJECT_NAME="$arg" ;;
+    esac
+done
+PROJECT_NAME="${PROJECT_NAME:-$(basename "$(pwd)")}"
 DOCKER_PROJECT_NAME="$(printf '%s' "$PROJECT_NAME" | tr '[:upper:]' '[:lower:]')"
 
 echo "🚀 正在初始化项目: $PROJECT_NAME"
 echo ""
 
 # 如需清理已有容器与数据卷，必须显式传入 --reset
-if [ "${2:-}" = "--reset" ] && [ -x "vendor/bin/sail" ]; then
+if $RESET && [ -x "vendor/bin/sail" ]; then
     echo "🧹 正在清理容器和数据卷..."
     ./vendor/bin/sail down -v
     echo "✅ 清理完成"
@@ -92,9 +104,9 @@ port_in_use() {
 # 端口被本项目自己的容器占着是正常的（重复执行 init.sh），只有被别人占才算冲突。
 port_taken_by_others() {
     port_in_use "$1" || return 1
-    docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null \
-        | grep -F "127.0.0.1:$1->" \
-        | grep -q "^${DOCKER_PROJECT_NAME}-" && return 1
+    # 按 Compose 标签认领，兼容全网卡、单 IP 和多地址映射。
+    docker ps --filter "label=com.docker.compose.project=$DOCKER_PROJECT_NAME" --format '{{.Ports}}' \
+        | grep -Fq ":$1->" && return 1
     return 0
 }
 
@@ -181,6 +193,7 @@ if [ ! -f ".env" ]; then
     cp .env.example .env
     fill_env
 elif [ -n "$(get_env COMPOSE_PROJECT_NAME || true)" ]; then
+    DOCKER_PROJECT_NAME="$(get_env COMPOSE_PROJECT_NAME)"
     echo "⏭️  已存在配置好的 .env，保留现有配置"
 elif diff -q <(grep -v '^APP_KEY=' .env) <(grep -v '^APP_KEY=' .env.example) >/dev/null; then
     # 与模板一致（仅 APP_KEY 不同），如 composer create-project 刚复制出来的：就地填写，保留 APP_KEY
@@ -212,7 +225,7 @@ else
     for pair in "APP_PORT:$APP_PORT" "VITE_PORT:$VITE_PORT" "FORWARD_DB_PORT:$DB_PORT_HOST"; do
         PORT="${pair#*:}"
         if port_taken_by_others "$PORT"; then
-            OWNER="$(docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -F "127.0.0.1:$PORT->" | cut -d' ' -f1)"
+            OWNER="$(docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -F ":$PORT->" | cut -d' ' -f1)"
             CONFLICT="${pair%%:*}=$PORT 被 ${OWNER:-非容器进程} 占用"
             break
         fi
@@ -250,8 +263,7 @@ until ./vendor/bin/sail artisan db:show >/dev/null 2>&1 || [ $ATTEMPT -eq $MAX_A
         docker ps --format '      {{.Names}}  {{.Status}}  {{.Ports}}' 2>/dev/null \
             | grep -F "${DOCKER_PROJECT_NAME}-" || echo "      （没有本项目的容器在跑）"
         echo ""
-        echo "      若 PORTS 一列没有 127.0.0.1:xxxx-> 映射，说明端口绑定失败、"
-        echo "      容器是半成品：./vendor/bin/sail down -v 后重跑本脚本即可。"
+        echo "      对照 .env 检查 Web 和 MySQL 的实际端口映射；修改映射后运行 ./vendor/bin/sail up -d。"
         echo "      其他情况看日志：./vendor/bin/sail logs mysql"
         echo ""
     fi
@@ -261,7 +273,7 @@ done
 
 if [ $ATTEMPT -eq $MAX_ATTEMPTS ]; then
     echo "❌ MySQL 启动超时（已等 $((MAX_ATTEMPTS * 2)) 秒）。按上面的提示排查，"
-    echo "   最常见的是端口冲突导致容器网络没配好：./vendor/bin/sail down -v 后重跑。"
+    echo "   检查端口冲突及 MySQL 日志，不要删除已有数据卷。"
     exit 1
 fi
 echo "✅ MySQL 已就绪"
@@ -282,9 +294,8 @@ echo "🗄️  初始化数据库..."
 ./vendor/bin/sail artisan db:seed --force || echo "⚠️  seeder 执行失败（通常是已初始化过），已跳过"
 
 echo ""
+bash ./check-lan.sh "${LAN_OPTIONS[@]}"
 echo "✨ 初始化完成！"
-echo ""
-echo "🌐 访问地址: http://127.0.0.1:${APP_PORT}"
 echo ""
 echo "🗄️  MySQL 连接（宿主机）:"
 echo "   mysql -h 127.0.0.1 -P ${DB_PORT_HOST} -u ${DB_USERNAME} -p${DB_PASSWORD} ${DB_DATABASE}"
