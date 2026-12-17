@@ -6,7 +6,7 @@
 后台、广告、站点设置、SEO、静态页、前台缓存等通用能力都在 `inova/nova-admin` 包里，
 **所有站点通用的改动改包、发版，项目 `composer update` 即得**。本 Starter 只放每站都要改的前台骨架。
 
-**开发约定见 [AGENTS.md](AGENTS.md)**（`CLAUDE.md` 是它的软链），动模板和配置前先读。
+**开发约定见 [AGENTS.md](AGENTS.md)**，动模板和配置前先读。
 
 ## 开新项目
 
