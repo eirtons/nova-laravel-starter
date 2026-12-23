@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bad33131105108d9f13728434483255a",
+    "content-hash": "15034c7f6ba93685d6d1c2c92b1b2611",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -2235,6 +2235,54 @@
                 "source": "https://github.com/eirtons/nova-admin/tree/v2.15.1"
             },
             "time": "2026-12-23T02:16:30+00:00"
+        },
+        {
+            "name": "inova/nova-rewrite",
+            "version": "v1.4.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/eirtons/nova-rewrite.git",
+                "reference": "28f0efbd64a66105505cd7c5923a3b6a5ff7b0f6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/eirtons/nova-rewrite/zipball/28f0efbd64a66105505cd7c5923a3b6a5ff7b0f6",
+                "reference": "28f0efbd64a66105505cd7c5923a3b6a5ff7b0f6",
+                "shasum": ""
+            },
+            "require": {
+                "filament/filament": "^5.0",
+                "inova/nova-admin": "^2.12",
+                "laravel/framework": "^12.0",
+                "php": "~8.2.0",
+                "symfony/html-sanitizer": "^7.4"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^10.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Inova\\NovaRewrite\\NovaRewriteServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Inova\\NovaRewrite\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "多站点复用的通用内容改写内核：规则基座、确定性门禁、AI 网关客户端、HTML 组装与后台设置（Laravel 12 + Filament 5）。",
+            "support": {
+                "issues": "https://github.com/eirtons/nova-rewrite/issues",
+                "source": "https://github.com/eirtons/nova-rewrite/tree/v1.4.0"
+            },
+            "time": "2026-12-23T06:02:27+00:00"
         },
         {
             "name": "kirschbaum-development/eloquent-power-joins",

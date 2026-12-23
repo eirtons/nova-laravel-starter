@@ -49,6 +49,7 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
-            ->plugin(\Inova\NovaAdmin\NovaAdminPlugin::make());
+            ->plugin(\Inova\NovaAdmin\NovaAdminPlugin::make())
+            ->plugin(\Inova\NovaRewrite\NovaRewritePlugin::make());
     }
 }
