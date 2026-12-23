@@ -2238,16 +2238,16 @@
         },
         {
             "name": "inova/nova-rewrite",
-            "version": "v1.4.0",
+            "version": "v1.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/eirtons/nova-rewrite.git",
-                "reference": "28f0efbd64a66105505cd7c5923a3b6a5ff7b0f6"
+                "reference": "1f113400b0b76263648a5c57eb7bda7518e4fee7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eirtons/nova-rewrite/zipball/28f0efbd64a66105505cd7c5923a3b6a5ff7b0f6",
-                "reference": "28f0efbd64a66105505cd7c5923a3b6a5ff7b0f6",
+                "url": "https://api.github.com/repos/eirtons/nova-rewrite/zipball/1f113400b0b76263648a5c57eb7bda7518e4fee7",
+                "reference": "1f113400b0b76263648a5c57eb7bda7518e4fee7",
                 "shasum": ""
             },
             "require": {
@@ -2280,9 +2280,9 @@
             "description": "多站点复用的通用内容改写内核：规则基座、确定性门禁、AI 网关客户端、HTML 组装与后台设置（Laravel 12 + Filament 5）。",
             "support": {
                 "issues": "https://github.com/eirtons/nova-rewrite/issues",
-                "source": "https://github.com/eirtons/nova-rewrite/tree/v1.4.0"
+                "source": "https://github.com/eirtons/nova-rewrite/tree/v1.4.1"
             },
-            "time": "2026-12-23T06:02:27+00:00"
+            "time": "2026-12-23T09:41:19+00:00"
         },
         {
             "name": "kirschbaum-development/eloquent-power-joins",
