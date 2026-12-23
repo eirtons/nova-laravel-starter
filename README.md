@@ -1,9 +1,9 @@
 # Nova Laravel Starter
 
-投放广告的英文内容站起始模板：Laravel 12 + PHP 8.2 + MySQL 5.7 + `inova/nova-admin`。
+投放广告的英文内容站起始模板：Laravel 12 + PHP 8.2 + MySQL 5.7 + `inova/nova-admin` + `inova/nova-rewrite`（`^1.4.1`）。
 本地用 Sail，生产用 PHP-FPM + Nginx + Supervisor。
 
-后台、广告、站点设置、SEO、静态页、前台缓存等通用能力都在 `inova/nova-admin` 包里，
+后台、广告、站点设置、SEO、静态页、前台缓存等通用能力都在 `inova/nova-admin` 包里，内容改写内核与质量门禁在 `inova/nova-rewrite` 包里，
 **所有站点通用的改动改包、发版，项目 `composer update` 即得**。本 Starter 只放每站都要改的前台骨架。
 
 **开发约定见 [AGENTS.md](AGENTS.md)**，动模板和配置前先读。
@@ -23,7 +23,10 @@ cd myhub
 2. **写页面**：照 `resources/views/home.blade.php` 抄，页面只写 `@section('title', ...)` 和内容，
    SEO 与布局级广告由布局统一输出。`sail artisan ad:seed` 填测试广告看排版，`--off` 关掉。
 3. **后台「站点设置」**填站点名、副标题、SEO、Favicon / Logo，前台即时生效；「静态页面」填法务页。
-4. **上线前**导入广告代码与 ads.txt：`sail artisan ads:import-site-ad-config <webdeploy下发的.json>`。
+4. **内容引擎**（`inova/nova-rewrite ^1.4.1`）：`config/nova-rewrite.php` 只填本站差异插槽（`site_profile` 为新站占位）。
+   5 个网关/图库环境变量（`REWRITE_API_URL` / `REWRITE_API_KEY` / `REWRITE_MODEL` / `IMAGE_API_URL` / `IMAGE_API_KEY`）由 `webdeploy` 统一注入，运行 `sail artisan content:doctor` 排查来源。
+   后台「内容引擎」设置页仅调单站运行态参数（`fast_fill` 默认关闭，开启仅跳过节奏配额、不跳过质量门禁；`SourceQuota` 默认同栏 `1` / 全站 `2`）。
+5. **上线前**导入广告代码与 ads.txt：`sail artisan ads:import-site-ad-config <webdeploy下发的.json>`。
 
 ## 本地开发（Sail）
 

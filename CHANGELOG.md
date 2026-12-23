@@ -3,6 +3,13 @@
 本文件记录 Starter 每个版本的变更。`composer create-project` 取 Packagist 上最新 tag，
 Starter 有改动就要打 tag，否则新项目拿不到。版本主号与 `inova/nova-admin` 对齐。
 
+## [Unreleased]
+
+- 接入并对齐 `inova/nova-rewrite` 至 `v1.4.1`（约束 `"^1.4.1"`），挂载后台「内容引擎」设置页插件。
+- `config/nova-rewrite.php` 保持差异写法并补充 v1.4.0/v1.4.1 扩展插槽注释（`extra_meta_outlet_patterns`、`extra_first_person_verbs`、`extra_placeholder_units`、`prompt_leak_allow_urls`）与 `site_profile` 占位说明。
+- `.env.example` 与文档补充 5 个网关/图库环境变量约定（`REWRITE_API_URL` / `REWRITE_API_KEY` / `REWRITE_MODEL` / `IMAGE_API_URL` / `IMAGE_API_KEY` 由 `webdeploy` 统一注入，不写默认值/假值）、`content:doctor` 自检、`fast_fill` 默认关闭、`SourceQuota` 默认同栏 `1` / 全站 `2`。
+- `AdTemplateContractTest` 补充 `content:doctor`、`RuleSet::catalog()`（22 条）与 `ContentEngineSettingsPage` 冒烟校验。
+
 ## [2.8.0] - 2026-12-15
 
 - 新站 Web 监听地址只由 `compose.yaml` 默认提供（全部 IPv4 网卡），不再将 `APP_BIND` 自动写入 `.env`。保留已有 Docker 配置，按 Compose 项目标签及发布端口识别自身容器，避免重跑 `init.sh` 误换端口。

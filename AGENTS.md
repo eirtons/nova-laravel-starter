@@ -1,8 +1,8 @@
 # AGENTS.md
 
-`nova-laravel-starter` 是投放广告的英文内容站起始模板（PHP `~8.2.0` + Laravel 12 + Filament 5 + `inova/nova-admin ^2.12.0` + Tailwind CSS 4 / Vite 7，本地 Sail + MySQL 5.7）。
+`nova-laravel-starter` 是投放广告的英文内容站起始模板（PHP `~8.2.0` + Laravel 12 + Filament 5 + `inova/nova-admin ^2.15.1` + `inova/nova-rewrite ^1.4.1` + Tailwind CSS 4 / Vite 7，本地 Sail + MySQL 5.7）。
 
-> 凡测试与脚本已守住的契约（`ad_positions` 与 `ads_protocol.position_map` 一致性、内容位 `<x-ad-head>`/`<x-ad-body>` 字面量与成对渲染、`site-presets.json` 同步、首页/404/静态页渲染、局域网与端口映射等），直接跑 `php artisan test`（或 `sail artisan test`）、`php artisan nova-admin:doctor` 与 `bash tests/lan.sh` 验证，不在此重复。
+> 凡测试与脚本已守住的契约（`ad_positions` 与 `ads_protocol.position_map` 一致性、内容位 `<x-ad-head>`/`<x-ad-body>` 字面量与成对渲染、`site-presets.json` 同步、首页/404/静态页渲染、内容引擎规则目录/设置页注册、`content:doctor` 自检、局域网与端口映射等），直接跑 `php artisan test`（或 `sail artisan test`）、`php artisan nova-admin:doctor`、`php artisan content:doctor` 与 `bash tests/lan.sh` 验证，不在此重复。
 
 ## 仅靠自动化抓不到的核心判断
 
@@ -19,7 +19,8 @@
    - 任何项目侧批量改写前台内容（切领域/主题、删文、采集、改 URL）后必须调用 `purge_edge_cache('原因')`，否则 Cloudflare 边缘缓存会留存旧页并缓存 404。
 
 4. **配置、环境与端口规范**
-   - `config/nova-admin.php` 只写与包默认不同的差异，业务代码禁用 `env()` 一律走 `config()`；`.env.example` 主体按 LNMP 生产编写，Sail 键留在末尾注释区。
+   - `config/nova-admin.php` 与 `config/nova-rewrite.php` 只写与包默认不同的差异（不整段复制包词表），业务代码禁用 `env()` 一律走 `config()`；`.env.example` 主体按 LNMP 生产编写，Sail 键留在末尾注释区。
+   - 内容改写包 `inova/nova-rewrite ^1.4.1` 的 5 个网关/图库环境变量（`REWRITE_API_URL` / `REWRITE_API_KEY` / `REWRITE_MODEL` / `IMAGE_API_URL` / `IMAGE_API_KEY`）统一由 `webdeploy` 注入，排查来源用 `php artisan content:doctor`；后台「内容引擎」设置页仅管理单站运行态参数，`fast_fill` 全环境默认关闭（开启仅跳过节奏配额，永不跳过质量门禁），`SourceQuota` 默认同栏 `1` / 全站 `2`。
    - 本地 Docker 端口在 `~/project`、`~/project_archive`、`~/novacode` 共用序列 `APP_PORT=8010+n` / `VITE_PORT=5183+n` / `FORWARD_DB_PORT=33071+n`；Web 默认监听 `0.0.0.0`（唯一默认值在 `compose.yaml`，勿写入 `.env.example` 或重复定义 `APP_BIND`），交付前跑 `./check-lan.sh`。本地默认后台账号 `nova` / `nova`。
 
 5. **语言、包联调与发版**
