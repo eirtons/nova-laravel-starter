@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cb380975639749b46b412e1d16916a1c",
+    "content-hash": "6400ad1771aa96a6a76bd5b8dc8b246c",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -2238,16 +2238,16 @@
         },
         {
             "name": "inova/nova-rewrite",
-            "version": "v1.7.0",
+            "version": "v1.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/eirtons/nova-rewrite.git",
-                "reference": "7a5ff450671efd41de0362ded5655c6f55e1a69b"
+                "reference": "f3464a46d69f0b3f9bcbaeed54e9b5c049305a5f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eirtons/nova-rewrite/zipball/7a5ff450671efd41de0362ded5655c6f55e1a69b",
-                "reference": "7a5ff450671efd41de0362ded5655c6f55e1a69b",
+                "url": "https://api.github.com/repos/eirtons/nova-rewrite/zipball/f3464a46d69f0b3f9bcbaeed54e9b5c049305a5f",
+                "reference": "f3464a46d69f0b3f9bcbaeed54e9b5c049305a5f",
                 "shasum": ""
             },
             "require": {
@@ -2280,9 +2280,9 @@
             "description": "多站点复用的通用内容改写内核：规则基座、确定性门禁、AI 网关客户端、HTML 组装与后台设置（Laravel 12 + Filament 5）。",
             "support": {
                 "issues": "https://github.com/eirtons/nova-rewrite/issues",
-                "source": "https://github.com/eirtons/nova-rewrite/tree/v1.7.0"
+                "source": "https://github.com/eirtons/nova-rewrite/tree/v1.8.1"
             },
-            "time": "2026-12-25T02:55:27+00:00"
+            "time": "2026-12-25T05:29:42+00:00"
         },
         {
             "name": "kirschbaum-development/eloquent-power-joins",
