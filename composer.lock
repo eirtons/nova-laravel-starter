@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "90137522b8190c3f8e2f28eea2bddf07",
+    "content-hash": "a55845791b7205fde3d006bdcbe519c5",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -2238,16 +2238,16 @@
         },
         {
             "name": "inova/nova-rewrite",
-            "version": "v1.9.0",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/eirtons/nova-rewrite.git",
-                "reference": "22d726b40760375d0b41848555754cb9835cce08"
+                "reference": "93ed7a4096f0c63e349bd5608308e214c3e58465"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eirtons/nova-rewrite/zipball/22d726b40760375d0b41848555754cb9835cce08",
-                "reference": "22d726b40760375d0b41848555754cb9835cce08",
+                "url": "https://api.github.com/repos/eirtons/nova-rewrite/zipball/93ed7a4096f0c63e349bd5608308e214c3e58465",
+                "reference": "93ed7a4096f0c63e349bd5608308e214c3e58465",
                 "shasum": ""
             },
             "require": {
@@ -2256,9 +2256,6 @@
                 "laravel/framework": "^12.0",
                 "php": "~8.2.0",
                 "symfony/html-sanitizer": "^7.4"
-            },
-            "conflict": {
-                "openspout/openspout": ">=4.29.0"
             },
             "require-dev": {
                 "orchestra/testbench": "^10.0"
@@ -2283,9 +2280,9 @@
             "description": "多站点复用的通用内容改写内核：规则基座、确定性门禁、AI 网关客户端、HTML 组装与后台设置（Laravel 12 + Filament 5）。",
             "support": {
                 "issues": "https://github.com/eirtons/nova-rewrite/issues",
-                "source": "https://github.com/eirtons/nova-rewrite/tree/v1.9.0"
+                "source": "https://github.com/eirtons/nova-rewrite/tree/v2.0.0"
             },
-            "time": "2026-12-25T09:40:40+00:00"
+            "time": "2026-12-26T08:57:30+00:00"
         },
         {
             "name": "kirschbaum-development/eloquent-power-joins",
