@@ -57,12 +57,20 @@
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
         ],
         "dev:link": [
-            "@composer config repositories.nova-admin-local '{\"type\":\"path\",\"url\":\"../nova-admin\",\"options\":{\"symlink\":true,\"versions\":{\"inova/nova-admin\":\"2.99.99\"}}}'",
+            "@php -r \"passthru((getenv('COMPOSER_BINARY') ? escapeshellarg(PHP_BINARY).' '.escapeshellarg(getenv('COMPOSER_BINARY')) : 'composer').' config repositories.nova-admin-local '.escapeshellarg(json_encode(['type'=>'path','url'=>is_dir('../nova-admin')?'../nova-admin':'../../novacode/nova-admin','options'=>['symlink'=>true,'versions'=>['inova/nova-admin'=>'2.99.99']]])));\"",
             "@composer update inova/nova-admin"
         ],
         "dev:unlink": [
             "@composer config --unset repositories.nova-admin-local",
             "@composer update inova/nova-admin"
+        ],
+        "dev:link-rewrite": [
+            "@php -r \"passthru((getenv('COMPOSER_BINARY') ? escapeshellarg(PHP_BINARY).' '.escapeshellarg(getenv('COMPOSER_BINARY')) : 'composer').' config repositories.nova-rewrite-local '.escapeshellarg(json_encode(['type'=>'path','url'=>is_dir('../nova-rewrite')?'../nova-rewrite':'../../novacode/nova-rewrite','options'=>['symlink'=>true,'versions'=>['inova/nova-rewrite'=>'2.99.99']]])));\"",
+            "@composer update inova/nova-rewrite"
+        ],
+        "dev:unlink-rewrite": [
+            "@composer config --unset repositories.nova-rewrite-local",
+            "@composer update inova/nova-rewrite"
         ]
     },
     "extra": {

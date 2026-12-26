@@ -25,5 +25,5 @@
 
 5. **语言、包联调与发版**
    - 前台可见文案全英文（`APP_LOCALE=en`），后台与 PHP 注释用中文；后台入口 `/admin` 不挂在前台页面。
-   - 通用后台/广告/SEO 逻辑改 `inova/nova-admin` 发版升级，不在项目复制；联调用 `composer dev:link`（软链在 Sail 容器内不可见，宿主机跑测试），**提交前必须 `composer dev:unlink`**。
+   - 通用后台/广告/SEO 逻辑改 `inova/nova-admin`、通用内容改写/门禁逻辑改 `inova/nova-rewrite` 发版升级，不在项目复制；联调用 `composer dev:link` 或 `composer dev:link-rewrite`（软链在 Sail 容器内不可见，宿主机跑测试），**提交前必须 `composer dev:unlink` / `composer dev:unlink-rewrite`**。
    - 改 Blade 或 Tailwind 类后停 dev 删 `public/hot` 并 `npm run build`；打 tag 前更新 `CHANGELOG.md` 并跑 `composer audit` 消除依赖告警，严禁提交 `.env` 或真实密钥。
