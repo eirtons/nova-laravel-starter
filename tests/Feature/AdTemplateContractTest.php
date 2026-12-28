@@ -30,7 +30,7 @@ class AdTemplateContractTest extends TestCase
     {
         $this->artisan('content:doctor')->assertExitCode(0);
 
-        $this->assertCount(22, app(RuleSet::class)->catalog());
+        $this->assertCount(23, app(RuleSet::class)->catalog());
 
         $pages = Filament::getPanel('admin')->getPages();
         $this->assertContains(ContentEngineSettingsPage::class, $pages);
