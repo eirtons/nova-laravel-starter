@@ -3,12 +3,12 @@
 本文件记录 Starter 每个版本的变更。`composer create-project` 取 Packagist 上最新 tag，
 Starter 有改动就要打 tag，否则新项目拿不到。版本主号与 `inova/nova-admin` 对齐。
 
-## [Unreleased]
+## [2.9.0] - 2026-12-28
 
-- 接入并对齐 `inova/nova-rewrite` 至 `v1.4.1`（约束 `"^1.4.1"`），挂载后台「内容引擎」设置页插件。
-- `config/nova-rewrite.php` 保持差异写法并补充 v1.4.0/v1.4.1 扩展插槽注释（`extra_meta_outlet_patterns`、`extra_first_person_verbs`、`extra_placeholder_units`、`prompt_leak_allow_urls`）与 `site_profile` 占位说明。
-- `.env.example` 与文档补充 5 个网关/图库环境变量约定（`REWRITE_API_URL` / `REWRITE_API_KEY` / `REWRITE_MODEL` / `IMAGE_API_URL` / `IMAGE_API_KEY` 由 `webdeploy` 统一注入，不写默认值/假值）、`content:doctor` 自检、`fast_fill` 默认关闭、`SourceQuota` 默认同栏 `1` / 全站 `2`。
-- `AdTemplateContractTest` 补充 `content:doctor`、`RuleSet::catalog()`（22 条）与 `ContentEngineSettingsPage` 冒烟校验。
+- 接入并升级 `inova/nova-rewrite` 至 `v2.2.0`（约束 `"^2.2.0"`），挂载后台「内容引擎」设置页插件，提供统一网关请求与提示缓存、局部修订、分阶段统计、`SourceQuota`、`RevisionBudget`、`WriteSchedule` 等核心能力。
+- 升级 `inova/nova-admin` 至 `v2.18.3`（约束 `"^2.18.3"`）；补齐 `composer dev:link-rewrite` / `dev:unlink-rewrite` 联调脚本并支持本地包路径自动探测。
+- `config/nova-rewrite.php` 保持差异写法并补充扩展插槽与 `site_profile` 占位说明；`.env.example` 与 `AGENTS.md` 补齐 5 个网关/图库环境变量约定与 `content:doctor` 自检说明；`AdTemplateContractTest` 补充 `content:doctor`、`RuleSet::catalog()` 与设置页冒烟校验。
+- 安全：`guzzlehttp/guzzle` 7.18.0 → 7.19.2、`kirschbaum-development/eloquent-power-joins` 4.3.4 → 4.4.1、`league/commonmark` 2.10.12 → 2.11.5、`nesbot/carbon` 3.15.2 → 3.17.0、`nette/php-generator` 4.2.2 → 4.2.5、`symfony/{error-handler,html-sanitizer,http-foundation,http-kernel,mailer,mime,routing,translation}` 升至 7.4.27，37 条 `composer audit` 告警清零 36 条（仅余 Filament 传递依赖 `openspout/openspout <=4.33.0` 因修复版 4.33.1 需 PHP 8.3+ 受 `php ~8.2.0` 约束暂不可升）。
 
 ## [2.8.0] - 2026-12-15
 
