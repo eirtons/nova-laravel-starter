@@ -3,6 +3,11 @@
 本文件记录 Starter 每个版本的变更。`composer create-project` 取 Packagist 上最新 tag，
 Starter 有改动就要打 tag，否则新项目拿不到。版本主号与 `inova/nova-admin` 对齐。
 
+## [2.9.1] - 2026-12-30
+
+- 升级 `inova/nova-admin` 至 `v2.18.4`（约束 `"^2.18.4"`）：修复 `RecordsGoneOnDelete::isLiveForUrlGovernance()` 对 PHP 原生 `\BackedEnum` 的兼容解包。
+- 升级 `inova/nova-rewrite` 至 `v2.5.0`（约束 `"^2.5.0"`）：内置 3 态 `ArticleStatus`（草稿/已发布/已下线）、6 态 `WorkStatus`、`HasArticleStatus` Trait，以及 `content:doctor --strict/--check-db` 状态契约校验与 v2.3–v2.4 事件匹配/6KB 提示缓存增强。
+
 ## [2.9.0] - 2026-12-28
 
 - 接入并升级 `inova/nova-rewrite` 至 `v2.2.0`（约束 `"^2.2.0"`），挂载后台「内容引擎」设置页插件，提供统一网关请求与提示缓存、局部修订、分阶段统计、`SourceQuota`、`RevisionBudget`、`WriteSchedule` 等核心能力。
