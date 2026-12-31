@@ -11,7 +11,7 @@
    - 停用某个广告位必须在 `config/nova-admin.php` 的 `ad_positions` 与 `ads_protocol.position_map` 同步写 `false`，否则 `webdeploy` 勾选下发时整批导入失败；`doctor --strict` 仅在所有内容位均已放置渲染点时使用。
 
 2. **特殊页面与布局边界**
-   - `pages.show` 与 `errors::404` 由包按 `ad_disabled_views` 注入 `$section->ads_enabled = false` 关广告（保留 `global_head`）；`resources/views/errors/500.blade.php` 刻意不继承 `layouts.app`（防数据库不可用时二次异常）。
+   - `pages.show` 与 `errors::404` 由包按 `ad_disabled_views` 注入 `$section->ads_enabled = false` 关广告（保留 `global_head`）；nova-admin 提供的默认 500 页刻意不继承 `layouts.app`（防数据库不可用时二次异常）。
    - 页眉不用 `sticky`（防遮挡顶部 `anchor` 广告），移动端页眉高度控制在 56–64px；静态页模板写 `@section('description', $page->meta_description ?? '')` 兜底空串，传 `null` 会导致 Blade 块级 `ob_start` 未闭合。
 
 3. **无会话路由与边缘缓存**
@@ -30,5 +30,5 @@
 
 6. **URL 治理、文章 3 态与 Sitemap 契约**
    - 单文件站一律走包内 `SitemapService`（`Sitemap::register()` + `nova-admin:build-sitemap`），仅多子文件分片站置 `sitemap.enabled => false` 并接 `SiteOpsPage::rebuildSitemapUsing(..., managesEdgeCache: true)` 与 `UrlGovernance::isGoverned()`。
-   - 有内容表必注册 `UrlGovernance::registerEloquent(...)`（含 `retire`/`restore` 及按需 `afterLinkRewrite`）并挂 `RecordsGoneOnDelete`；无本地内容表显式设 `url_governance.expect_content_adapters => false`。
+   - 有内容表必注册 `UrlGovernance::registerEloquent(...)`（含 `retire`/`restore` 及按需 `afterLinkRewrite`）并挂 `SyncsUrlRules` 统一上线、改址、撤回与删除规则；无本地内容表显式设 `url_governance.expect_content_adapters => false`。
    - 文章模型经 `inova/nova-rewrite` 的 `HasArticleStatus` 收敛标准 3 态，301/410 统一走 `url_rules`，禁建第二套重定向表；覆写 `ad_disabled_views` 必保留 410 两项，业务站提交前跑 `nova-admin:doctor --strict`。
