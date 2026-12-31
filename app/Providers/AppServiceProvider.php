@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
         // 页脚法务链接（$footerPages）与静态页 / 404 / 410 关广告由 nova-admin 注入，
         // 见 nova-admin.static_pages.footer_views 与 nova-admin.ad_disabled_views。
 
-        // 业务内容表标准接线样板（单文件站走包内 SitemapService，模型挂 RecordsGoneOnDelete）：
+        // 业务内容表标准接线样板（单文件站走包内 SitemapService，模型挂 SyncsUrlRules）：
         // \Inova\NovaAdmin\Facades\Sitemap::register(fn () => Article::published()->cursor()
         //     ->map(fn (Article $a) => ['loc' => route('articles.show', $a), 'lastmod' => $a->updated_at]));
         // \Inova\NovaAdmin\Facades\UrlGovernance::registerEloquent(
@@ -34,6 +34,6 @@ class AppServiceProvider extends ServiceProvider
         //     htmlColumn: 'body_html',
         //     afterLinkRewrite: fn (array $ids) => ArticleCache::forget($ids),
         // );
-        // 公开内容模型使用 \Inova\NovaAdmin\Concerns\RecordsGoneOnDelete 并实现 urlGovernancePath(): ?string。
+        // 公开内容模型使用 \Inova\NovaAdmin\Concerns\SyncsUrlRules 并实现 urlGovernancePath(): ?string。
     }
 }
