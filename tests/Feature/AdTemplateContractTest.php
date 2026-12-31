@@ -28,7 +28,7 @@ class AdTemplateContractTest extends TestCase
      */
     public function test_nova_rewrite_contract_smoke(): void
     {
-        $this->artisan('content:doctor')->assertExitCode(0);
+        $this->artisan('content:doctor --strict')->assertExitCode(0);
 
         $this->assertCount(23, app(RuleSet::class)->catalog());
 

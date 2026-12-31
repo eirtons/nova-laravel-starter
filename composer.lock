@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d103d3d8e956bbe955a860082ca7aa29",
+    "content-hash": "7af9706617de06397d6b7147295d68a4",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -2184,16 +2184,16 @@
         },
         {
             "name": "inova/nova-admin",
-            "version": "v2.18.4",
+            "version": "v2.19.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/eirtons/nova-admin.git",
-                "reference": "4f5cb83947932ae0c4c7e663808be8f2eb77cd08"
+                "reference": "21070d05743fd758c7df2762de4f39f7bb5f3773"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eirtons/nova-admin/zipball/4f5cb83947932ae0c4c7e663808be8f2eb77cd08",
-                "reference": "4f5cb83947932ae0c4c7e663808be8f2eb77cd08",
+                "url": "https://api.github.com/repos/eirtons/nova-admin/zipball/21070d05743fd758c7df2762de4f39f7bb5f3773",
+                "reference": "21070d05743fd758c7df2762de4f39f7bb5f3773",
                 "shasum": ""
             },
             "require": {
@@ -2232,27 +2232,27 @@
             "description": "多站点复用的通用后台底座：广告、站点设置、ads.txt、robots.txt、后台中文、登录与默认管理员（Laravel 12 + Filament 5）。",
             "support": {
                 "issues": "https://github.com/eirtons/nova-admin/issues",
-                "source": "https://github.com/eirtons/nova-admin/tree/v2.18.4"
+                "source": "https://github.com/eirtons/nova-admin/tree/v2.19.0"
             },
-            "time": "2026-12-30T03:21:20+00:00"
+            "time": "2026-12-31T02:52:41+00:00"
         },
         {
             "name": "inova/nova-rewrite",
-            "version": "v2.5.0",
+            "version": "v2.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/eirtons/nova-rewrite.git",
-                "reference": "c3f08b35b59d5150d212730611d58fa784282d15"
+                "reference": "9559fbac967de2e673b4d470e41a7f02ffd63fcc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eirtons/nova-rewrite/zipball/c3f08b35b59d5150d212730611d58fa784282d15",
-                "reference": "c3f08b35b59d5150d212730611d58fa784282d15",
+                "url": "https://api.github.com/repos/eirtons/nova-rewrite/zipball/9559fbac967de2e673b4d470e41a7f02ffd63fcc",
+                "reference": "9559fbac967de2e673b4d470e41a7f02ffd63fcc",
                 "shasum": ""
             },
             "require": {
                 "filament/filament": "^5.0",
-                "inova/nova-admin": "^2.12",
+                "inova/nova-admin": "^2.19.0",
                 "laravel/framework": "^12.0",
                 "php": "~8.2.0",
                 "symfony/html-sanitizer": "^7.4"
@@ -2280,9 +2280,9 @@
             "description": "多站点复用的通用内容改写内核：规则基座、确定性门禁、AI 网关客户端、HTML 组装与后台设置（Laravel 12 + Filament 5）。",
             "support": {
                 "issues": "https://github.com/eirtons/nova-rewrite/issues",
-                "source": "https://github.com/eirtons/nova-rewrite/tree/v2.5.0"
+                "source": "https://github.com/eirtons/nova-rewrite/tree/v2.7.0"
             },
-            "time": "2026-12-30T03:21:19+00:00"
+            "time": "2026-12-31T02:53:41+00:00"
         },
         {
             "name": "kirschbaum-development/eloquent-power-joins",
